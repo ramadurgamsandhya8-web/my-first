@@ -1,4 +1,4 @@
-name: My First GitHub Actions Pipeline
+name: Welcome Pipeline
 
 on:
   push:
@@ -6,18 +6,15 @@ on:
       - main
 
 jobs:
-  build-test-deploy:
+  welcome-job:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Build Application
-        run: echo "Building application..."
+      - name: Welcome Message
+        run: echo "Welcome to GitHub Actions CI/CD Pipeline"
 
-      - name: Test Application
-        run: echo "Testing application..."
-
-      - name: Deploy Application
-        run: echo "Application deployed successfully!"
+      - name: List Files
+        run: ls -la
